@@ -156,7 +156,7 @@ export function BoilerAIVisionTab({ data }) {
         </div>
 
         {/* AI Detection Capabilities */}
-        <div className="bg-background/90 backdrop-blur-md border border-cyan-800/40 rounded-xl p-4 shadow-xl space-y-2.5">
+        {/* <div className="bg-background/90 backdrop-blur-md border border-cyan-800/40 rounded-xl p-4 shadow-xl space-y-2.5">
           <h4 className="text-xs font-bold uppercase tracking-wider text-cyan-400 flex items-center gap-2 border-b border-cyan-900/30 pb-2">
             <Eye className="w-4 h-4 text-purple-400" />
             YOLOv11 Model Detections
@@ -169,7 +169,7 @@ export function BoilerAIVisionTab({ data }) {
               </div>
             ))}
           </div>
-        </div>
+        </div> */}
       </div>
 
       {/* Center Simulated Camera View Overlay */}
