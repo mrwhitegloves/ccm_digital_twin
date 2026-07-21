@@ -1,22 +1,28 @@
 // SettingsAndMaintenanceModals.jsx
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
-import { maintenanceLogs } from '@/data/mockData';
+import { defaultLimits, maintenanceLogs } from '@/data/mockData';
 import { X, Save, AlertCircle, Clock, Wrench, Cog } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-export const SettingsModal = ({ open, onOpenChange, limits, onUpdateLimits }) => {
-  const [localLimits, setLocalLimits] = useState(limits);
+export const SettingsModal = ({ open, onOpenChange, limits = defaultLimits, onUpdateLimits }) => {
+  const [localLimits, setLocalLimits] = useState(limits || defaultLimits);
   const [activeTab, setActiveTab] = useState('limits');
 
+  useEffect(() => {
+    if (limits) {
+      setLocalLimits(limits);
+    }
+  }, [limits]);
+
   const handleLimitChange = (parameter, field, value) => {
-    setLocalLimits(prev => 
-      prev.map(limit => 
-        limit.parameter === parameter 
+    setLocalLimits(prev =>
+      (prev || []).map(limit =>
+        limit.parameter === parameter
           ? { ...limit, [field]: parseFloat(value) || 0 }
           : limit
       )
@@ -24,7 +30,7 @@ export const SettingsModal = ({ open, onOpenChange, limits, onUpdateLimits }) =>
   };
 
   const handleSave = () => {
-    onUpdateLimits(localLimits);
+    onUpdateLimits?.(localLimits);
     onOpenChange(false);
   };
 
@@ -34,6 +40,8 @@ export const SettingsModal = ({ open, onOpenChange, limits, onUpdateLimits }) =>
       .replace(/^./, str => str.toUpperCase())
       .trim();
   };
+
+  console.log("localLimits: ", localLimits)
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -78,7 +86,7 @@ export const SettingsModal = ({ open, onOpenChange, limits, onUpdateLimits }) =>
 
           <TabsContent value="limits" className="mt-4">
             <div className="max-h-[400px] overflow-y-auto pr-2 space-y-3">
-              {localLimits.map((limit) => (
+              {(localLimits || []).map((limit) => (
                 <div key={limit.parameter} className="grid grid-cols-3 gap-4 items-center py-2 border-b border-border/50">
                   <Label className="text-sm text-muted-foreground">
                     {formatParameterName(limit.parameter)}
@@ -145,8 +153,8 @@ export const MaintenanceLogModal = ({ open, onOpenChange }) => {
             </thead>
             <tbody>
               {maintenanceLogs.map((log, index) => (
-                <tr 
-                  key={index} 
+                <tr
+                  key={index}
                   className={cn(
                     "border-b border-border/50 hover:bg-secondary/30 transition-colors",
                     index % 2 === 0 ? 'bg-transparent' : 'bg-secondary/10'
@@ -161,7 +169,7 @@ export const MaintenanceLogModal = ({ open, onOpenChange }) => {
                   <td className="px-4 py-3">
                     <span className={cn(
                       "px-2 py-1 rounded text-xs",
-                      log.issueType === 'Tundish Slide Gate Gasket Wear' || log.issueType === 'Nozzle Clogging' 
+                      log.issueType === 'Tundish Slide Gate Gasket Wear' || log.issueType === 'Nozzle Clogging'
                         ? 'bg-status-critical/20 text-status-critical'
                         : log.issueType === 'Roller Bearing Wear' || log.issueType === 'Hydraulic Valve Lag'
                           ? 'bg-status-warning/20 text-status-warning'
@@ -176,8 +184,8 @@ export const MaintenanceLogModal = ({ open, onOpenChange }) => {
                   </td>
                   <td className="px-4 py-3 font-mono">
                     <span className={cn(
-                      log.downtime > 60 ? 'text-status-critical' : 
-                      log.downtime > 30 ? 'text-status-warning' : 'text-status-normal'
+                      log.downtime > 60 ? 'text-status-critical' :
+                        log.downtime > 30 ? 'text-status-warning' : 'text-status-normal'
                     )}>
                       {log.downtime} min
                     </span>

@@ -1,5 +1,6 @@
 // Index.jsx
 import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useLocation, useNavigate } from "react-router-dom";
 import { KPICard } from '@/components/KPICard.jsx';
 import CCM3DViewer from '@/components/CCM3DViewer';
 import { LiveMonitoringTab } from '@/components/tabs/LiveMonitoringTab';
@@ -37,6 +38,8 @@ import { DigitalTwinViewer2 } from '@/components/DigitalTwinViewer2';
 
 const Dashboard = () => {
   // Navigation & UI State
+  const location = useLocation();
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('live');
   const [currentData, setCurrentData] = useState(generateMotorData());
   const [timeSeriesData, setTimeSeriesData] = useState(generateTimeSeries(25));
@@ -52,6 +55,10 @@ const Dashboard = () => {
   const [simGrade, setSimGrade] = useState('IS2062');
 
   const { theme } = useTheme();
+
+  console.log("location 1: ", location.pathname);
+  console.log("location 2: ", location.search);
+  console.log("location 3: ", location.hash);
 
   // Calculate alerts based on current limits
   const calculateAlerts = useCallback((data, limits) => {
@@ -241,6 +248,31 @@ const Dashboard = () => {
 
           {/* Right controls & EngenX branding */}
           <div className="flex items-center gap-3">
+            <div className="flex items-center gap-1 border border-border rounded-xl">
+              <button
+                onClick={() => navigate('/')}
+                className={cn(
+                  'tab-button rounded-lg text-xs py-1.5 px-3 font-medium transition-all duration-300',
+                  location.pathname === '/'
+                    ? 'active text-white'
+                    : 'text-muted-foreground hover:text-foreground hover:bg-secondary/40'
+                )}
+              >
+                CCM
+              </button>
+              <button
+                onClick={() => navigate('/boiler')}
+                className={cn(
+                  'tab-button rounded-lg text-xs py-1.5 px-3 font-medium transition-all duration-300',
+                  location.pathname === '/boiler'
+                    ? 'active text-white'
+                    : 'text-muted-foreground hover:text-foreground hover:bg-secondary/40'
+                )}
+              >
+                Boiler
+              </button>
+            </div>
+
             <ThemeToggle />
 
             <button
