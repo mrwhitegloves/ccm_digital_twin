@@ -399,7 +399,7 @@ export function DigitalTwinViewer2({ componentData, onComponentClick, activeTab 
   return (
     <div className={`relative w-full h-full min-h-[600px] ${theme === 'light' ? 'bg-gradient-to-br from-gray-100 to-white' : 'bg-gradient-to-br from-gray-950 to-black'} rounded-xl overflow-hidden border border-cyan-900/30 shadow-2xl`}>
       {/* Header */}
-      <div className="absolute top-4 left-4 right-4 z-20 flex items-center justify-between px-6 py-3 bg-black/60 backdrop-blur-md rounded-lg border border-cyan-800/50">
+      <div className="absolute top-4 left-4 right-4 z-50 flex items-center justify-between px-6 py-3 bg-black/60 backdrop-blur-md rounded-lg border border-cyan-800/50">
         <h3 className="text-lg font-bold text-cyan-400 tracking-wider">
           CCM 3D DIGITAL TWIN
         </h3>
