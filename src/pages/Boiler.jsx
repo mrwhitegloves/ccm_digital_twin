@@ -88,9 +88,9 @@ const Boiler = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-background flex flex-col relative overflow-hidden">
+    <div className="h-screen w-screen bg-background flex flex-col relative overflow-hidden">
       {/* Top Header */}
-      <header className="h-14 border-b border-border bg-card/60 backdrop-blur-md px-4 flex items-center justify-between z-30 shadow-sm">
+      <header className="h-14 shrink-0 border-b border-border bg-card/60 backdrop-blur-md px-4 flex items-center justify-between z-30 shadow-sm">
         {/* Brand logo & titles */}
         <div className="flex items-center gap-6">
           <div className="flex items-center gap-2">
@@ -177,7 +177,7 @@ const Boiler = () => {
       </header>
 
       {/* Top KPI Cards Bar */}
-      <section className="border-b border-border bg-card/65 backdrop-blur-md sticky top-14 z-40">
+      <section className="border-b border-border bg-card/65 backdrop-blur-md shrink-0 z-30">
         <div className="flex items-center gap-3 px-4 py-2 overflow-x-auto">
           <KPICard
             title="Overall Health"
@@ -245,30 +245,34 @@ const Boiler = () => {
         </div>
       </section>
 
-      {/* Main Center Canvas & Module Overlays */}
-      {activeTab !== 'vision' && (
-        <div className="absolute top-44 bottom-2 left-[310px] right-[310px] z-50 flex items-center justify-center">
-          <Boiler3DViewer
-            componentData={activeData}
-            onComponentClick={handleComponentClick}
-          />
-        </div>
-      )}
+      {/* Main Content Area */}
+      <main className="flex-1 relative w-full h-full overflow-hidden">
+        {/* 3D Boiler Twin Viewer - positioned in center of main area below KPI cards */}
+        {activeTab !== 'vision' && (
+          <div className="absolute inset-y-2 left-[310px] right-[310px] z-50 flex items-center justify-center pointer-events-auto">
+            <Boiler3DViewer
+              componentData={activeData}
+              onComponentClick={handleComponentClick}
+            />
+          </div>
+        )}
 
-      <main className="flex-1 relative w-full h-[calc(100vh-220px)]">
-        {activeTab === 'live' && (
-          <BoilerLiveMonitoringTab
-            data={activeData}
-            timeSeriesData={timeSeriesData}
-            onSelectAlert={setSelectedAlert}
-          />
-        )}
-        {activeTab === 'predictive' && <BoilerPredictiveMaintenanceTab data={activeData} />}
-        {activeTab === 'quality' && <BoilerProcessQualityTab data={activeData} timeSeriesData={timeSeriesData} />}
-        {activeTab === 'vision' && <BoilerAIVisionTab data={activeData} />}
-        {activeTab === 'simulation' && (
-          <BoilerSimulationTab data={activeData} onSimulateChange={setSimulatedData} />
-        )}
+        {/* Tab Modules Overlays */}
+        <div className="absolute inset-0 z-20 pointer-events-none">
+          {activeTab === 'live' && (
+            <BoilerLiveMonitoringTab
+              data={activeData}
+              timeSeriesData={timeSeriesData}
+              onSelectAlert={setSelectedAlert}
+            />
+          )}
+          {activeTab === 'predictive' && <BoilerPredictiveMaintenanceTab data={activeData} />}
+          {activeTab === 'quality' && <BoilerProcessQualityTab data={activeData} timeSeriesData={timeSeriesData} />}
+          {activeTab === 'vision' && <BoilerAIVisionTab data={activeData} />}
+          {activeTab === 'simulation' && (
+            <BoilerSimulationTab data={activeData} onSimulateChange={setSimulatedData} />
+          )}
+        </div>
       </main>
 
       {/* Root Cause Analysis (RCA) Side Panel Drawer */}

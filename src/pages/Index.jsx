@@ -214,9 +214,9 @@ const Dashboard = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background flex flex-col relative overflow-hidden">
+    <div className="h-screen w-screen bg-background flex flex-col relative overflow-hidden">
       {/* Top Header Navigation */}
-      <header className="h-14 border-b border-border bg-card/85 backdrop-blur-md sticky top-0 z-50">
+      <header className="h-14 shrink-0 border-b border-border bg-card/85 backdrop-blur-md z-30">
         <div className="h-full flex items-center justify-between px-4">
 
           {/* Logo and Tab Buttons */}
@@ -286,7 +286,7 @@ const Dashboard = () => {
             <button
               onClick={() => setSettingsOpen(true)}
               className="p-2 rounded-lg hover:bg-secondary transition-colors text-muted-foreground hover:text-foreground"
-              title="Limits Settings"
+              title="Settings"
             >
               <Settings className="w-4 h-4" />
             </button>
@@ -306,7 +306,7 @@ const Dashboard = () => {
       </header>
 
       {/* 8 KPI Cards Bar */}
-      <div className="border-b border-border bg-card/65 backdrop-blur-md sticky top-14 z-40">
+      <div className="border-b border-border bg-card/65 backdrop-blur-md shrink-0 z-30">
         <div className="flex items-center gap-3 px-4 py-2 overflow-x-auto">
           <KPICard
             title="Overall Machine Health"
@@ -363,21 +363,18 @@ const Dashboard = () => {
         </div>
       </div>
 
-      {/* 3D CCM Twin Viewer - positioned in center, under active tab overlays */}
-      <div className="absolute top-44 bottom-2 left-[310px] right-[310px] z-50 flex items-center justify-center">
-        {/* <CCM3DViewer
-            componentData={activeData}
-            onComponentClick={handleComponentClick}
-            activeTab={activeTab}
-          /> */}
-        <DigitalTwinViewer2
-          componentData={activeData}
-          onComponentClick={handleComponentClick}
-          activeTab={activeTab}
-        />
-      </div>
       {/* Main Content Area */}
-      <main className="flex-1 relative w-full h-[calc(100vh-220px)]">
+      <main className="flex-1 relative w-full h-full overflow-hidden">
+        {/* 3D CCM Twin Viewer - positioned in center of main area below KPI cards */}
+        {activeTab !== 'vision' && (
+          <div className="absolute inset-y-2 left-[310px] right-[310px] z-50 flex items-center justify-center pointer-events-auto">
+            <DigitalTwinViewer2
+              componentData={activeData}
+              onComponentClick={handleComponentClick}
+              activeTab={activeTab}
+            />
+          </div>
+        )}
 
         {/* Tab Modules Overlays */}
         <div className="absolute inset-0 z-20 pointer-events-none">
