@@ -13,7 +13,7 @@ export function BoilerAIVisionTab({ data }) {
     { id: 'cam3', name: 'Camera 3: Superheater', loc: 'Superheater Outlet' },
     { id: 'cam4', name: 'Camera 4: Steam Drum', loc: 'Top Drum Level' },
     { id: 'cam5', name: 'Camera 5: Feed Water Pump', loc: 'Pump Bay' },
-    { id: 'cam6', name: 'Camera 6: Boiler Casing', loc: 'Outer Structure' }
+    { id: 'cam6', name: 'Camera 6: Economizer', loc: 'Economizer Outlet' }
   ];
 
   const detections = [
