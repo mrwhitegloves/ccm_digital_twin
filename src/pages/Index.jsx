@@ -364,7 +364,7 @@ const Dashboard = () => {
       </div>
 
       {/* 3D CCM Twin Viewer - positioned in center, under active tab overlays */}
-      <div className="absolute top-36 bottom-2 left-[310px] right-[310px] z-50 flex items-center justify-center">
+      <div className="absolute top-44 bottom-2 left-[310px] right-[310px] z-50 flex items-center justify-center">
         {/* <CCM3DViewer
             componentData={activeData}
             onComponentClick={handleComponentClick}

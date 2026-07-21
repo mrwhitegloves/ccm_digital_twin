@@ -247,7 +247,7 @@ const Boiler = () => {
 
       {/* Main Center Canvas & Module Overlays */}
       {activeTab !== 'vision' && (
-        <div className="absolute top-36 bottom-2 left-[310px] right-[310px] z-50 flex items-center justify-center">
+        <div className="absolute top-44 bottom-2 left-[310px] right-[310px] z-50 flex items-center justify-center">
           <Boiler3DViewer
             componentData={activeData}
             onComponentClick={handleComponentClick}
