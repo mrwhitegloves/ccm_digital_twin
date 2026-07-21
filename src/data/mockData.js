@@ -51,7 +51,7 @@ export const generateMotorData = () => {
   const hydraulicPressure = randomInRange(146, 150);
 
   const production = {
-    heatId: 'Heat-20260708',
+    heatId: 'Heat-202607',
     steelGrade: 'IS2062 E250',
     target: 180,
     current: randomInRange(181.2, 182.8),

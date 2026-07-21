@@ -56,7 +56,7 @@ export const LiveMonitoringTab = ({
   return (
     <div className="absolute inset-0 flex pointer-events-auto">
       {/* Left Panel - Mold Temp & Water Cooling */}
-      <div className="w-[300px] p-3 space-y-3 overflow-y-auto bg-background/40 backdrop-blur-sm border-r border-border/30 h-[calc(100vh-160px)]">
+      <div className="w-[300px] p-3 space-y-3 overflow-y-auto bg-background/40 backdrop-blur-sm border-r border-border/30 h-full max-h-full">
         <IndustrialLineChart
           title="Mold Temperature Profile"
           data={chartData}
@@ -131,7 +131,7 @@ export const LiveMonitoringTab = ({
       <div className="flex-1 pointer-events-none" />
 
       {/* Right Panel - Speed, Production, Energy & Alerts */}
-      <div className="w-[300px] p-3 space-y-3 overflow-y-auto bg-background/40 backdrop-blur-sm border-l border-border/30 h-[calc(100vh-160px)]">
+      <div className="w-[300px] p-3 space-y-3 overflow-y-auto bg-background/40 backdrop-blur-sm border-l border-border/30 h-full max-h-full">
         <IndustrialLineChart
           title="Casting Speed (m/min)"
           data={chartData}

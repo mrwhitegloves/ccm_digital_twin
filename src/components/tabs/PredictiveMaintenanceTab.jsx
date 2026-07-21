@@ -45,7 +45,7 @@ export const PredictiveMaintenanceTab = ({
   return (
     <div className="absolute inset-0 flex pointer-events-auto">
       {/* Left Panel - Health & Failure Probabilities */}
-      <div className="w-[300px] p-3 space-y-3 overflow-y-auto bg-background/40 backdrop-blur-sm border-r border-border/30 h-[calc(100vh-160px)]">
+      <div className="w-[300px] p-3 space-y-3 overflow-y-auto bg-background/40 backdrop-blur-sm border-r border-border/30 h-full max-h-full">
         {/* KPI Sub-header */}
         <div className="grid grid-cols-2 gap-2">
           <div className="industrial-card p-2 text-center">
@@ -118,7 +118,7 @@ export const PredictiveMaintenanceTab = ({
       <div className="flex-1 pointer-events-none" />
 
       {/* Right Panel - AI Recommendations & Timeline */}
-      <div className="w-[300px] p-3 space-y-3 overflow-y-auto bg-background/40 backdrop-blur-sm border-l border-border/30 h-[calc(100vh-160px)]">
+      <div className="w-[300px] p-3 space-y-3 overflow-y-auto bg-background/40 backdrop-blur-sm border-l border-border/30 h-full max-h-full">
         {/* Recommendations */}
         <div className="industrial-card">
           <div className="industrial-card-header">AI Maintenance Recommendations</div>

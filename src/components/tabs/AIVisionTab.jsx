@@ -220,7 +220,7 @@ export const AIVisionTab = ({ currentData }) => {
   return (
     <div className="absolute inset-0 flex pointer-events-auto">
       {/* Left Panel - Camera Selector */}
-      <div className="w-[300px] p-3 space-y-3 overflow-y-auto bg-background/40 backdrop-blur-sm border-r border-border/30 h-[calc(100vh-160px)]">
+      <div className="w-[300px] p-3 space-y-3 overflow-y-auto bg-background/40 backdrop-blur-sm border-r border-border/30 h-full max-h-full">
         <div className="industrial-card">
           <div className="industrial-card-header">AI Video Feed Selection</div>
           <div className="p-2 space-y-2">
@@ -279,7 +279,7 @@ export const AIVisionTab = ({ currentData }) => {
 
       {/* Center Panel - Simulated Video Analytics Screen */}
       {/* Cover overlay over 3D viewer space */}
-      <div className="flex-1 p-4 flex flex-col items-center justify-center bg-slate-950/80 border-x border-border/20 z-[55] pointer-events-auto h-[calc(100vh-150px)] overflow-hidden">
+      <div className="flex-1 p-4 flex flex-col items-center justify-center bg-slate-950/80 border-x border-border/20 z-[55] pointer-events-auto h-full overflow-hidden">
         <div className="relative w-full max-w-[620px] aspect-[16/10] bg-black rounded-lg border border-cyan-800/40 shadow-2xl overflow-hidden">
           <canvas
             ref={canvasRef}
@@ -293,7 +293,7 @@ export const AIVisionTab = ({ currentData }) => {
       </div>
 
       {/* Right Panel - Confidences & Event History */}
-      <div className="w-[300px] p-3 space-y-3 overflow-y-auto bg-background/40 backdrop-blur-sm border-l border-border/30 h-[calc(100vh-160px)]">
+      <div className="w-[300px] p-3 space-y-3 overflow-y-auto bg-background/40 backdrop-blur-sm border-l border-border/30 h-full max-h-full">
         {/* Detection Confidence Levels */}
         <div className="industrial-card">
           <div className="industrial-card-header">Model Confidence Values</div>

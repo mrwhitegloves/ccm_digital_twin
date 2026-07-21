@@ -128,7 +128,7 @@ const Dashboard = () => {
       },
       hydraulicPressure: simPressure * 38.5,
       production: {
-        heatId: 'Heat-20260708',
+        heatId: 'Heat-202607',
         steelGrade: simGrade + ' E250',
         target: 180,
         current: production,

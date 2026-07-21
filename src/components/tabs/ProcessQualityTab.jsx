@@ -50,7 +50,7 @@ export const ProcessQualityTab = ({
   return (
     <div className="absolute inset-0 flex pointer-events-auto">
       {/* Left Panel - Core Quality Metrics & Temperatures */}
-      <div className="w-[300px] p-3 space-y-3 overflow-y-auto bg-background/40 backdrop-blur-sm border-r border-border/30 h-[calc(100vh-160px)]">
+      <div className="w-[300px] p-3 space-y-3 overflow-y-auto bg-background/40 backdrop-blur-sm border-r border-border/30 h-full max-h-full">
         {/* Quality Score KPI */}
         <div className="industrial-card p-3 text-center bg-gradient-to-r from-emerald-950/20 to-teal-950/20 border-emerald-500/20">
           <span className="text-[10px] text-muted-foreground uppercase tracking-widest block mb-0.5">Quality Yield Score</span>
@@ -109,7 +109,7 @@ export const ProcessQualityTab = ({
       <div className="flex-1 pointer-events-none" />
 
       {/* Right Panel - Control Charts, Pareto, Defect Stats */}
-      <div className="w-[300px] p-3 space-y-3 overflow-y-auto bg-background/40 backdrop-blur-sm border-l border-border/30 h-[calc(100vh-160px)]">
+      <div className="w-[300px] p-3 space-y-3 overflow-y-auto bg-background/40 backdrop-blur-sm border-l border-border/30 h-full max-h-full">
         {/* SPC Control Chart */}
         <ControlChart
           title="Slab Thickness SPC Control"
