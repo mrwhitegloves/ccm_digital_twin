@@ -1,7 +1,7 @@
 // Boiler3DViewer.jsx
 import { useRef, useState, Suspense, useEffect, useMemo } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, useGLTF, Center, Html } from '@react-three/drei';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import { OrbitControls, useGLTF, Html } from '@react-three/drei';
 import * as THREE from 'three';
 import { cn } from '@/lib/utils';
 import { useTheme } from 'next-themes';
@@ -31,8 +31,8 @@ const getBoilerPartDisplayName = (meshName) => {
   return meshName || 'Boiler Unit';
 };
 
-function BoilerModel({ componentData, onPartHover, onPartClick, selectedPart }) {
-  const { scene, error } = useGLTF('/models/3D_Boiler.glb', true, false, (loader) => {
+function BoilerModel({ componentData, onPartHover, onPartClick, selectedPart, onCameraReady }) {
+  const { scene, error } = useGLTF('/models/boiler.glb', true, false, (loader) => {
     loader.dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.6/');
   });
 
@@ -43,18 +43,40 @@ function BoilerModel({ componentData, onPartHover, onPartClick, selectedPart }) 
 
   const modelRef = useRef();
   const [hoveredMesh, setHoveredMesh] = useState(null);
+  const { camera } = useThree();
 
   // Clone scene once and keep it stable
   const stableScene = useMemo(() => scene.clone(true), [scene]);
 
-  // Center & scale model once
+  // Auto-fit: scale → compute real bounding box → center → position camera
   useEffect(() => {
+    // 1. Apply scale & rotation first so bbox reflects true size
+    stableScene.scale.setScalar(0.38);
+    stableScene.rotation.set(0, 0.8, 0);
+
+    // 2. Compute bounding box AFTER scaling
     const box = new THREE.Box3().setFromObject(stableScene);
     const center = box.getCenter(new THREE.Vector3());
+    const size = box.getSize(new THREE.Vector3());
+    const maxDim = Math.max(size.x, size.y, size.z);
+
+    // 3. Translate model so its center sits exactly at world origin
     stableScene.position.sub(center);
-    stableScene.scale.setScalar(2.8); // standard scale factor for 3D_Boiler.glb
-    stableScene.rotation.set(0, 0.8, 0);
-  }, [stableScene]);
+
+    // 4. Calculate camera distance to fully fit model in view (with 1.7x padding)
+    const fovRad = camera.fov * (Math.PI / 180);
+    const fitDist = (maxDim * 0.5) / Math.tan(fovRad * 0.5) * 1.7;
+
+    // 5. Position camera at a pleasant 3/4 angle above the model
+    camera.position.set(fitDist * 0.45, fitDist * 0.30, fitDist);
+    camera.lookAt(0, 0, 0);
+    camera.near = 0.1;
+    camera.far = fitDist * 20;
+    camera.updateProjectionMatrix();
+
+    // 6. Tell Scene to sync OrbitControls target to origin
+    onCameraReady?.();
+  }, [stableScene, camera]);
 
   // Calculate component statuses
   const componentStatuses = useMemo(() => {
@@ -80,15 +102,20 @@ function BoilerModel({ componentData, onPartHover, onPartClick, selectedPart }) 
       if (child.isMesh) {
         const meshName = child.name || '';
         const partStatus = getPartStatus(meshName);
-        const color = getStatusColor(partStatus);
 
         if (child.material) {
           child.material = child.material.clone();
-          child.material.color.copy(color);
-          child.material.emissive.copy(color);
-          child.material.emissiveIntensity = 0.45;
-          child.material.roughness = 0.3;
-          child.material.metalness = 0.7;
+          // Keep original material diffuse colors, only apply emissive status highlights for warnings
+          if (partStatus === 'critical') {
+            child.material.emissive.set('#ff0000');
+            child.material.emissiveIntensity = 0.65;
+          } else if (partStatus === 'warning') {
+            child.material.emissive.set('#ffaa00');
+            child.material.emissiveIntensity = 0.55;
+          } else {
+            child.material.emissive.set('#000000');
+            child.material.emissiveIntensity = 0;
+          }
           child.material.needsUpdate = true;
         }
       }
@@ -108,9 +135,16 @@ function BoilerModel({ componentData, onPartHover, onPartClick, selectedPart }) 
         } else {
           const meshName = child.name || '';
           const partStatus = getPartStatus(meshName);
-          const color = getStatusColor(partStatus);
-          child.material.emissive.copy(color);
-          child.material.emissiveIntensity = 0.45;
+          if (partStatus === 'critical') {
+            child.material.emissive.set('#ff0000');
+            child.material.emissiveIntensity = 0.65;
+          } else if (partStatus === 'warning') {
+            child.material.emissive.set('#ffaa00');
+            child.material.emissiveIntensity = 0.55;
+          } else {
+            child.material.emissive.set('#000000');
+            child.material.emissiveIntensity = 0;
+          }
         }
       }
     });
@@ -154,7 +188,7 @@ function BoilerModel({ componentData, onPartHover, onPartClick, selectedPart }) 
   };
 
   return (
-    <Center>
+    <group>
       <group ref={modelRef}>
         <primitive
           object={stableScene}
@@ -163,7 +197,7 @@ function BoilerModel({ componentData, onPartHover, onPartClick, selectedPart }) 
           onClick={handleClick}
         />
       </group>
-    </Center>
+    </group>
   );
 }
 
@@ -299,6 +333,16 @@ function BoilerComponentTooltip({ partName, position, componentData }) {
 }
 
 function Scene({ componentData, hoveredPart, onPartHover, onPartClick, selectedPart }) {
+  const controlsRef = useRef();
+
+  // Called by BoilerModel after camera is fitted — sync OrbitControls target to origin
+  const handleCameraReady = () => {
+    if (controlsRef.current) {
+      controlsRef.current.target.set(0, 0, 0);
+      controlsRef.current.update();
+    }
+  };
+
   return (
     <>
       <ambientLight intensity={0.4} />
@@ -312,6 +356,7 @@ function Scene({ componentData, hoveredPart, onPartHover, onPartClick, selectedP
         onPartHover={onPartHover}
         onPartClick={onPartClick}
         selectedPart={selectedPart}
+        onCameraReady={handleCameraReady}
       />
 
       {hoveredPart && (
@@ -323,6 +368,7 @@ function Scene({ componentData, hoveredPart, onPartHover, onPartClick, selectedP
       )}
 
       <OrbitControls
+        ref={controlsRef}
         enablePan
         enableZoom
         enableRotate
@@ -336,7 +382,7 @@ function Scene({ componentData, hoveredPart, onPartHover, onPartClick, selectedP
   );
 }
 
-useGLTF.preload('/models/3D_Boiler.glb');
+useGLTF.preload('/models/boiler.glb');
 
 export function Boiler3DViewer({ componentData, onComponentClick }) {
   const [hoveredPart, setHoveredPart] = useState(null);
@@ -379,7 +425,7 @@ export function Boiler3DViewer({ componentData, onComponentClick }) {
           </div>
         }
       >
-        <Canvas camera={{ position: [0, 4, 8], fov: 42 }} gl={{ antialias: true }}>
+        <Canvas camera={{ fov: 45, near: 0.1, far: 1000 }} gl={{ antialias: true }}>
           <Scene
             componentData={componentData}
             hoveredPart={hoveredPart}
