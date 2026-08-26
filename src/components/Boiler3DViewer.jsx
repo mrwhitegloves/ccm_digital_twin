@@ -10,6 +10,21 @@ import { defaultBoilerLimits, getBoilerComponentStatuses } from '@/data/boilerMo
 // Helper to map mesh names to clean component names matching the dashboard
 const getBoilerPartDisplayName = (meshName) => {
   const nameLower = meshName.toLowerCase();
+
+  // ── Exact prefix mappings for Tank800xxx series (new GLB model) ──────────
+  // Tank800032 — large vertical cylindrical tank (Feed Water Storage Tank)
+  if (nameLower.startsWith('tank800032')) return 'Feed Water Storage Tank';
+  // Tank800033 — secondary tank vessel
+  if (nameLower.startsWith('tank800033')) return 'Blowdown Tank';
+  // Tank800 base vessel (main boiler drum body)
+  if (nameLower.startsWith('tank800_') || nameLower.startsWith('tank800 ')) return 'Steam Drum';
+  // Tank800002 — pressure vessel
+  if (nameLower.startsWith('tank800002')) return 'Steam Drum';
+  // Tank80003x/4x/5x — smaller cylindrical components (valves/separators)
+  if (nameLower.startsWith('tank80003') || nameLower.startsWith('tank80004') || nameLower.startsWith('tank80005')) return 'Pressure Vessel';
+  // ─────────────────────────────────────────────────────────────────────────
+
+  // Generic keyword-based fallbacks
   if (nameLower.includes('drum')) return 'Steam Drum';
   if (nameLower.includes('tube') || nameLower.includes('wall')) return 'Water Wall Tubes';
   if (nameLower.includes('superheater')) return 'Superheater';
